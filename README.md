@@ -1,275 +1,70 @@
 # Op-Amp Differential Amplifier System Analysis
 
-<p align="center">
-  <img src="Images/شماتیک مدار.png" width="750">
-</p>
+![Circuit Schematic](Images/شماتیک%20مدار.png)
 
 ## Overview
 
-This project focuses on the analysis and simulation of an **operational amplifier differential amplifier system** using **LTspice**.
-
-The objective of this work was to investigate the electrical and dynamic behavior of the amplifier circuit under different input conditions.
-
-The analysis includes time-domain response, transient behavior, sinusoidal response, input impedance evaluation, current analysis, and power analysis.
-
-The complete simulation model, analysis results, technical documentation, and presentation materials are included in this repository.
-
----
-
-# Project Objectives
-
-The main goals of this project were:
-
-- Modeling an operational amplifier differential amplifier circuit
-- Studying dynamic and steady-state behavior
-- Analyzing transient characteristics
-- Evaluating frequency-related behavior
-- Investigating input impedance
-- Measuring current and power parameters through simulation
-
----
-
-# Circuit Description
-
-The designed circuit consists of:
-
-- Operational amplifier stage
-- Differential input configuration
-- Feedback network
-- Resistive components
-- Capacitive elements
-- Signal sources
-- Output load
-
-The circuit behavior was analyzed by applying different input signals and evaluating the output response.
-
----
-
-# Simulation Environment
-
-## Software
-
-**LTspice XVII**
-
-Simulation files:
-
-```
-LTspice/
-└── OpAmp_Differential_Amplifier.asc
-```
-
----
-
-# Analysis Performed
-
-## Transient Analysis
-
-The transient response was simulated to investigate the time-domain behavior of the amplifier.
-
-The analysis evaluates:
-
-- Startup behavior
-- Dynamic response
-- Output stabilization
-
-
-<p align="center">
-  <img src="Images/حالت دائمی سینوسی.png" width="700">
-</p>
-
-
----
-
-## Step Response
-
-The response of the system to a step input was analyzed.
-
-This analysis provides information about:
-
-- Rise behavior
-- Output transition
-- Dynamic characteristics
-
-
-<p align="center">
-  <img src="Images/پاسخ پله.png" width="700">
-</p>
-
-
----
-
-## Impulse Response
-
-The impulse response was studied to analyze the natural response characteristics of the system.
-
-The obtained results help evaluate:
-
-- System dynamics
-- Response speed
-- Transient behavior
-
-
-<p align="center">
-  <img src="Images/پاسخ ضربه.png" width="700">
-</p>
-
-
----
-
-## Sinusoidal Response
-
-A sinusoidal input signal was applied to evaluate signal amplification and output behavior.
-
-Analyzed parameters:
-
-- Output waveform
-- Input/output relationship
-- Signal response
-
-
-<p align="center">
-  <img src="Images/ولتاژ خروجی سینوسی.png" width="700">
-</p>
-
-
----
-
-# Electrical Parameter Analysis
-
-## Input Impedance
-
-The input impedance of the amplifier system was evaluated to study the loading effect and input characteristics.
-
-
-<p align="center">
-  <img src="Images/امپدانس ورودی.png" width="700">
-</p>
-
-
----
-
-## Current Analysis
-
-Input current behavior was analyzed under sinusoidal excitation.
-
-
-<p align="center">
-  <img src="Images/جریان ورودی سینوسی.png" width="700">
-</p>
-
-
----
-
-## Power Analysis
-
-The power behavior of the load capacitor was investigated during simulation.
-
-
-<p align="center">
-  <img src="Images/توان بار(خازن C1).png" width="700">
-</p>
-
-
----
-
-# Repository Structure
-
-```
-OpAmp-Differential-Amplifier-System-Analysis
-
-│
-├── LTspice
-│   └── OpAmp_Differential_Amplifier.asc
-│
-├── Images
-│   ├── schematic.png
-│   ├── transient-response.png
-│   ├── step-response.png
-│   ├── impulse-response.png
-│   ├── sinusoidal-response.png
-│   ├── input-impedance.png
-│   ├── input-current.png
-│   └── power-analysis.png
-│
-├── Documentation
-│   └── Project_Report.pdf
-│
-├── Presentation
-│   ├── Project_Presentation.pptx
-│   └── Project_Presentation.pdf
-│
-└── README.md
+An electric circuits coursework project analyzing an **Op-Amp and RLC network** using **LTspice**. The project studies the circuit's time-domain behavior (zero-input, step, impulse, and sinusoidal responses), input impedance, input current, and load capacitor power.
+
+## Main Components & Circuit Behavior
+
+From [LTspice/OpAmp_Differential_Amplifier.asc](LTspice/OpAmp_Differential_Amplifier.asc):
+
+| Element | Value / Model | Role |
+|---|---|---|
+| `U1` | Ideal Op-Amp (`opamp.sub`) | Active amplifier stage |
+| `E1` | Gain `1.2` (VCVS) | Dependent voltage source in feedback/input path |
+| `R1`, `R5` | `100 kΩ` | Input and output/feedback resistors |
+| `R2`, `R3` | `10 kΩ` | Ground-referenced resistive network |
+| `R4` | `1 kΩ` | Feedback resistor |
+| `C1`, `C3` | `100 µF` | Energy-storage / feedback capacitors |
+| `C2` | `10 µF` | Output coupling/feedback capacitor |
+| `L1` | `100 mH` | Inductor in the input/dependent branch |
+| `V1`, `V2` | `SINE(0 5 10 ...)` / `PULSE(0 5 ...)` | Test excitation sources |
+
+Plots for each analysis case (step, impulse, zero-input, sinusoidal steady-state, input impedance, input current, and capacitor power) are saved in [Images/](Images).
+
+## How to Simulate
+
+1. Open [LTspice/OpAmp_Differential_Amplifier.asc](LTspice/OpAmp_Differential_Amplifier.asc) in **LTspice XVII** (or newer).
+2. The schematic includes `.lib opamp.sub` and `.tran 40`.
+3. Click **Run** and probe `Vout` (or currents/power across `C1` and the input source) to view the transient waveforms.
+
+| Step Response | Sinusoidal Output Voltage |
+|---|---|
+| ![Step Response](Images/پاسخ%20پله.png) | ![Sinusoidal Output](Images/ولتاژ%20خروجی%20سینوسی.png) |
+
+## Folder Structure
+
+```text
+OpAmp-Differential-Amplifier-System-Analysis/
+├── .gitignore
+├── README.md
+├── Documentation/
+│   ├── README.md
+│   └── Project_Report.pdf                  # Project report
+├── Images/
+│   ├── README.md
+│   ├── امپدانس ورودی.png                   # Input impedance
+│   ├── توان بار(خازن C1).png               # Load capacitor C1 power
+│   ├── جریان ورودی سینوسی.png              # Sinusoidal input current
+│   ├── حالت دائمی سینوسی.png               # Sinusoidal steady-state
+│   ├── شماتیک مدار.png                     # Circuit schematic
+│   ├── ولتاژ خروجی سینوسی.png              # Sinusoidal output voltage
+│   ├── پاسخ ضربه.png                       # Impulse response
+│   ├── پاسخ ورودی صفر.png                  # Zero-input response
+│   └── پاسخ پله.png                        # Step response
+├── LTspice/
+│   ├── README.md
+│   └── OpAmp_Differential_Amplifier.asc    # LTspice schematic
+└── Presentation/
+    ├── README.md
+    ├── پروژه مدار های الکتریکی (1).pdf     # Presentation slides (PDF)
+    └── پروژه مدار های الکتریکی (1).pptx    # Presentation slides (PPTX)
 ```
 
----
-
-# Engineering Skills Demonstrated
-
-This project demonstrates experience in:
-
-- Analog Circuit Analysis
-- Operational Amplifier Applications
-- Differential Amplifier Design
-- LTspice Simulation
-- Transient Analysis
-- Time-Domain System Analysis
-- Electrical Parameter Evaluation
-- Circuit Modeling and Verification
-
----
-
-# Project Workflow
-
-```
-Circuit Modeling
-
-       ↓
-
-LTspice Simulation
-
-       ↓
-
-Response Analysis
-
-       ↓
-
-Parameter Evaluation
-
-       ↓
-
-Documentation and Presentation
-```
-
----
-
-# Possible Extensions
-
-Future improvements could include:
-
-- Frequency response and Bode plot analysis
-- Noise analysis
-- Monte Carlo simulation
-- Comparison with experimental measurements
-- Hardware implementation using discrete components
-
----
-
-# Documentation
-
-Detailed project report and presentation:
-
-```
-Documentation/
-Presentation/
-```
-
----
-
-# Contributors
+## Contributors
 
 - **Arghavan Memari**
 - **Erfan Feghhi**
 - **Alireza Montajab**
-
-
-Electrical Engineering | Embedded Systems | Circuit Design
